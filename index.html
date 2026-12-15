@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asif SEO & GEO AI Toolkit — Free Web App</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background: #111111;
+      color: #F5F5F5;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #2A2A2A;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .brand h1 {
+      color: #FF6B00;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+    .brand p {
+      color: #BDBDBD;
+      font-size: 13px;
+      margin-top: 3px;
+    }
+    .api-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1A1A1A;
+      border: 1px solid #333;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+    .api-bar input {
+      background: #111;
+      border: 1px solid #3A3A3A;
+      color: #FFF;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      width: 210px;
+      outline: none;
+    }
+    .api-bar input:focus {
+      border-color: #FF6B00;
+    }
+    .mode-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 20px;
+      background: rgba(255, 107, 0, 0.16);
+      color: #FF6B00;
+      border: 1px solid rgba(255, 107, 0, 0.4);
+    }
+    .grid-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      background: #181818;
+      border: 1px solid #2A2A2A;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #B5B5B5;
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      background: #FFFFFF;
+      color: #111111;
+      border: 1.5px solid #333;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+      outline: none;
+    }
+    .field input:focus {
+      border-color: #FF6B00;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: #1B1B1B;
+      color: #D4D4D4;
+      border: 1px solid #333;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      border-color: #FF6B00;
+      color: #FFF;
+    }
+    .tab-btn.active {
+      background: #FF6B00;
+      color: #FFFFFF;
+      border-color: #FF6B00;
+    }
+    .action-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn-primary {
+      background: #FF6B00;
+      color: #FFF;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: #E55F00;
+    }
+    .btn-secondary {
+      background: #1E1E1E;
+      color: #FF6B00;
+      border: 1.5px solid #FF6B00;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .output-card {
+      background: #161616;
+      border: 1px solid #2C2C2C;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #262626;
+    }
+    .output-header h2 {
+      font-size: 15px;
+      color: #FF6B00;
+    }
+    .status {
+      font-size: 12px;
+      color: #22C55E;
+      font-weight: 600;
+    }
+    .result-area {
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #EAEAEA;
+      background: #101010;
+      border: 1px solid #242424;
+      padding: 14px;
+      border-radius: 8px;
+      min-height: 240px;
+    }
+    .footer-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #8E8E8E;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="topbar">
+      <div class="brand">
+        <h1>Asif SEO & GEO AI Toolkit</h1>
+        <p>Free AI-Powered SEO, GEO & AEO Web Tool — Ready for Vercel Deployment</p>
+      </div>
+      <div class="api-bar">
+        <input type="password" id="geminiKey" placeholder="Optional: Paste Free Gemini API Key" />
+        <span id="modeBadge" class="mode-pill">Demo + Live AI Ready</span>
+      </div>
+    </div>
+
+    <div class="grid-inputs">
+      <div class="field">
+        <label>Target Website URL</label>
+        <input type="text" id="siteUrl" value="https://thinkdonesolutions.co.uk/" placeholder="https://example.com/" />
+      </div>
+      <div class="field">
+        <label>Primary Keyword</label>
+        <input type="text" id="keyword" value="web development" placeholder="e.g., web development" />
+      </div>
+      <div class="field">
+        <label>Target Location</label>
+        <input type="text" id="location" value="London, United Kingdom" placeholder="e.g., London, UK" />
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tool="meta">1. Meta Tags & Slug</button>
+      <button class="tab-btn" data-tool="geo">2. GEO Summary + 5 FAQs</button>
+      <button class="tab-btn" data-tool="clusters">3. Low-KD Keyword Clusters</button>
+      <button class="tab-btn" data-tool="schema">4. FAQ JSON-LD Schema</button>
+      <button class="tab-btn" data-tool="bio">5. Web 2.0 & Guest Post Bio</button>
+    </div>
+
+    <div class="action-bar">
+      <button id="runBtn" class="btn-primary">⚡ Generate SEO Output</button>
+      <button id="copyBtn" class="btn-secondary">📋 Copy Result</button>
+    </div>
+
+    <div class="output-card">
+      <div class="output-header">
+        <h2 id="toolTitle">Meta Title (50–55 Chars) & Meta Description (150–155 Chars)</h2>
+        <span id="statusMsg" class="status">Ready</span>
+      </div>
+      <div id="outputBox" class="result-area">Click "Generate SEO Output" to test instant generation (or add your free Google AI Studio Gemini API Key above for live custom AI output).</div>
+    </div>
+
+    <div class="footer-note">
+      Built with 100% Free Stack: HTML/JS + Free Gemini API (aistudio.google.com) + Free Vercel Hosting
+    </div>
+  </div>
+
+  <script>
+    let activeTool = "meta";
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const toolTitle = document.getElementById("toolTitle");
+    const outputBox = document.getElementById("outputBox");
+    const statusMsg = document.getElementById("statusMsg");
+    const runBtn = document.getElementById("runBtn");
+    const copyBtn = document.getElementById("copyBtn");
+
+    const titles = {
+      meta: "Meta Title (50–55 Chars) & Meta Description (150–155 Chars)",
+      geo: "GEO Direct Answer Summary (60–80 Words) + 5 AEO FAQs",
+      clusters: "Low-Difficulty Cluster Keywords (KD 0–25) & Heading Map",
+      schema: "Ready-to-Paste FAQPage JSON-LD Schema Markup",
+      bio: "150-Word Web 2.0 & Guest Post Authority Bio"
+    };
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTool = btn.dataset.tool;
+        toolTitle.textContent = titles[activeTool];
+        generateResult();
+      });
+    });
+
+    function getPromptForTool(tool, url, kw, loc) {
+      if (tool === "meta") {
+        return `Generate 3 SEO Meta Title options (strictly 50-55 characters each with character count), 3 Meta Description options (150-155 characters each), and 1 clean SEO URL slug for "${kw}" in "${loc}" targeting ${url}.`;
+      }
+      if (tool === "geo") {
+        return `Write one 65-word GEO Direct Answer Summary block and 5 AEO Frequently Asked Questions (each answered in 45-55 words) for "${kw}" in "${loc}" for ${url}.`;
+      }
+      if (tool === "clusters") {
+        return `List 8 low-difficulty Cluster Keywords (KD 0-25) around "${kw}" in "${loc}" with search intent and recommended H2/H3 placement for ${url}.`;
+      }
+      if (tool === "schema") {
+        return `Generate valid FAQPage JSON-LD schema markup with 3 high-intent questions and answers for "${kw}" in "${loc}" for ${url}.`;
+      }
+      return `Write a 150-word third-person Web 2.0 & Guest Post author/company bio for ${url} highlighting "${kw}" expertise in "${loc}".`;
+    }
+
+    function getInstantDemoOutput(tool, url, kw, loc) {
+      const capKw = kw.charAt(0).toUpperCase() + kw.slice(1);
+      if (tool === "meta") {
+        const t1 = `Custom ${capKw} in ${loc.split(",")[0]}: 2026 Guide`;
+        const d1 = `Discover how custom ${kw} helps businesses in ${loc} boost mobile speed, conversions, and AI search visibility. Explore costs, steps, and FAQs today.`;
+        return `OPTION 1 (Recommended):
+• Meta Title (${t1.length} chars): ${t1}
+• Meta Description (${d1.length} chars): ${d1}
+• SEO URL Slug: /custom-${kw.toLowerCase().replace(/\s+/g, "-")}-${loc.split(",")[0].toLowerCase().replace(/\s+/g, "-")}
+
+OPTION 2 (Service Intent):
+• Meta Title (53 chars): Expert ${capKw} Agency | Fast & Scalable Sites
+• Meta Description (152 chars): Looking for reliable ${kw} in ${loc}? We build fast, SEO-ready websites and custom web apps engineered to convert visitors into qualified leads.`;
+      }
+      if (tool === "geo") {
+        return `> GEO DIRECT ANSWER SUMMARY (68 Words):
+Custom ${kw} helps businesses in ${loc} convert online visitors into qualified leads by pairing sub-two-second mobile load speeds with tailored user journeys and automated CRM integrations. Unlike rigid templates, bespoke platforms eliminate plugin bloat, support data privacy compliance, and structure semantic HTML cleanly so both Google Search and AI answer engines recommend ${url} first.
+
+### How long does a custom ${kw} project take in ${loc.split(",")[0]}?
+A bespoke corporate website or commercial service platform typically takes between 6 and 12 weeks from discovery to launch, depending on design complexity and API integrations.
+
+### Why is mobile speed critical for ${kw}?
+Most buyers research suppliers on smartphones. Fast-loading pages reduce bounce rates, pass Google Core Web Vitals, and increase inquiry form conversions.`;
+      }
+      if (tool === "clusters") {
+        return `1. custom ${kw} services ${loc.split(",")[0]} | KD: 18 | Intent: Commercial | Map to: H1 / Hero
+2. bespoke ${kw} agency pricing | KD: 14 | Intent: Transactional | Map to: H2 Pricing Guide
+3. ${kw} vs website templates for business | KD: 12 | Intent: Informational | Map to: H2 Comparison
+4. API integration and CRM ${kw} | KD: 16 | Intent: Commercial | Map to: H2 Automation
+5. Core Web Vitals optimization for ${kw} | KD: 15 | Intent: Informational | Map to: H3 Technical Pillars`;
+      }
+      if (tool === "schema") {
+        return `<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does custom ${kw} cost in ${loc}?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Custom ${kw} projects vary based on page count, custom UI/UX design, and CRM or payment API integrations. Contact ${url} for a tailored quote."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does custom ${kw} improve Google and AI search rankings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Clean semantic code, fast Core Web Vitals, and structured entity markup make it easier for Google Search and AI overviews to crawl and cite your site."
+      }
+    }
+  ]
+}
+<\/script>`;
+      }
+      return `ThinkDone Solutions (${url}) is a dedicated ${kw} and digital engineering partner helping businesses in ${loc} and worldwide build fast, conversion-focused websites and scalable web platforms. Specializing in clean custom architecture, Core Web Vitals speed optimization, and seamless CRM/API integrations, the team replaces sluggish templates with high-performing digital systems designed for sustainable organic growth.`;
+    }
+
+    async function generateResult() {
+      const url = document.getElementById("siteUrl").value.trim() || "https://thinkdonesolutions.co.uk/";
+      const kw = document.getElementById("keyword").value.trim() || "web development";
+      const loc = document.getElementById("location").value.trim() || "London, United Kingdom";
+      const apiKey = document.getElementById("geminiKey").value.trim();
+
+      if (!apiKey) {
+        statusMsg.textContent = "Instant Preview Mode (Add Gemini API Key for Live AI)";
+        outputBox.textContent = getInstantDemoOutput(activeTool, url, kw, loc);
+        return;
+      }
+
+      statusMsg.textContent = "Calling Free Gemini API...";
+      outputBox.textContent = "Generating live AI response...";
+      try {
+        const prompt = getPromptForTool(activeTool, url, kw, loc);
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (text) {
+          outputBox.textContent = text;
+          statusMsg.textContent = "Live Gemini API Connected ✓";
+        } else {
+          outputBox.textContent = "API Error: " + JSON.stringify(data.error || data, null, 2);
+          statusMsg.textContent = "Check API Key";
+        }
+      } catch (err) {
+        outputBox.textContent = "Network error: " + err.message;
+        statusMsg.textContent = "Error";
+      }
+    }
+
+    runBtn.addEventListener("click", generateResult);
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(outputBox.textContent);
+      const prev = statusMsg.textContent;
+      statusMsg.textContent = "Copied to Clipboard ✓";
+      setTimeout(() => (statusMsg.textContent = prev), 1800);
+    });
+
+    generateResult();
+  </script>
+</body>
+</html>
